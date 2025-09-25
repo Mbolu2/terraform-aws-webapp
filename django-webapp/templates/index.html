@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Django Web Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AWS Django Web Application</h1>
+        
+        <div class="status info">
+            <strong>Server:</strong> {{ hostname }}<br>
+            <strong>Region:</strong> {{ region }}<br>
+            <strong>Time:</strong> {{ timestamp }}
+        </div>
+
+        <div class="status {% if db_status == 'Connected' %}success{% else %}error{% endif %}">
+            <strong>Database:</strong> {{ db_status }}
+        </div>
+
+        <div class="status {% if 'Error' not in s3_status %}success{% else %}error{% endif %}">
+            <strong>S3 Storage:</strong> {{ s3_status }}
+        </div>
+
+        <h2>API Endpoints</h2>
+        <ul>
+            <li><a href="/health/">Health Check</a></li>
+            <li><a href="/api/info/">API Info</a></li>
+        </ul>
+
+        <h2>Architecture</h2>
+        <p>This application demonstrates a scalable Django deployment on AWS with:</p>
+        <ul>
+            <li>Auto-scaling EC2 instances</li>
+            <li>Application Load Balancer</li>
+            <li>RDS MySQL Database</li>
+            <li>S3 for static files</li>
+            <li>CloudWatch monitoring</li>
+            <li>High availability across multiple AZs</li>
+        </ul>
+    </div>
+</body>
+</html>
